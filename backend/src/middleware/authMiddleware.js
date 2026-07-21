@@ -1,4 +1,5 @@
 const jwt = require("jsonwebtoken");
+require("dotenv").config();
 
 const protect = (req, res, next) => {
   try {
@@ -10,13 +11,11 @@ const protect = (req, res, next) => {
 
     const token = authHeader.split(" ")[1];
 
-    // Verify token
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-    // Attach user info to request for later use
     req.userId = decoded.userId;
 
-    next(); // move on to the actual route handler
+    next();
   } catch (err) {
     return res.status(401).json({ message: "Invalid or expired token" });
   }

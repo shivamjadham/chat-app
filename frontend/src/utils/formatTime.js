@@ -14,5 +14,5 @@ export function formatChatTime(dateString) {
   if (diffDays === 1) return "Yesterday";
   if (diffDays < 7) return `${diffDays}d ago`;
 
-  return date.toLocaleDateString(); // fallback: e.g., "1/15/2026"
+  return date.toLocaleDateString();
 }
